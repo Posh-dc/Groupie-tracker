@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+
+    <title>Map</title>
+</head>
+<body>
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        #map{
+            width: 100%;
+            height: 100vh;
+        }
+    </style>
+    <form>
+        <input type="text" placeholder="enter any place.."><br>
+        <button>Submit</button>
+    </form>
+    <div id="map"></div>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script>
+        
+        document.querySelector("button").addEventListener("click", function (e){
+        var name = document.querySelector("input").value
+            fetch("http://localhost:6060/map", {
+                method: "POST",
+                headers: {
+                     "Content-Type": "application/json"
+                },
+                body: JSON.stringify({name:name})
+            })
+            .then(res => res.json())
+            .then(data => {
+                console.log(data)
+            })
+        })
+    var map = L.map('map').setView([0, 0], 5);
+    const places = [
+        {
+            name: "North Carolina",
+            lat: 35.7596,
+            lng: -79.0193
+        },
+        {
+            name: "Georgia",
+            lat: 32.1656,
+            lng: -82.9001
+        },
+        {
+            name: "Los Angeles",
+            lat: 34.0522,
+            lng: -118.2437
+        },
+        {
+            name: "Saitama",
+            lat: 35.8617,
+            lng: 139.6455
+        },
+        {
+            name: "Osaka",
+            lat: 34.6937,
+            lng: 135.5023
+        }
+    ];
+
+    var osm = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+    });
+
+    osm.addTo(map);
+    var markers = []
+
+    places.forEach(place => {
+        var marker = L.marker([place.lat, place.lng]) 
+            .addTo(map)
+            .bindPopup(place.name)
+        markers.push(marker)
+    });
+
+    const group = L.featureGroup(markers);
+
+      map.fitBounds(group.getBounds(), {
+        padding: [50, 50]
+    });
+
+    </script>
+</body>
+</html>

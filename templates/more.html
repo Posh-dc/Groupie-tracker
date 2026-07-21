@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>See More</title>
+    <link rel="stylesheet" href="/static/home/more.css">
+</head>
+
+<body>
+    <div class="main">
+        <div class="header">
+            <!-- <h2>LLS</h1> -->
+            <h2>Groupie tracker</h2>
+        </div>
+        <div class="contents">
+            <img src="{{.Image}}" alt="">
+            <h1>{{.Name}}</h1>
+            <h2><b>Date Created: </b>{{.CreationDate}}</h2>
+            <h2><b>First Album: </b> {{.FirstAlbum}}</h2>
+
+            <div class="mld">
+                <div>
+                    <h1>members</h1>
+                    <ul>
+                        {{range .Members}}
+                        <li>{{.}}</li>
+                        {{end}}
+                    </ul>
+                </div>
+                <div>
+                    <h1>locations</h1>
+                    <ul>
+                        {{range .Locations}}
+                        <li>{{.}}</li>
+                        {{end}}
+                    </ul>
+                </div>
+                <div>
+                    <h1>concert dates</h1>
+                    <ul>
+                        {{range .Dates}}
+                        <li>{{.}}</li>
+                        {{end}}
+                    </ul>
+                </div>
+            </div>
+            <div class="rel">
+                <h1>Relation</h1>
+                <table>
+                    <thead>
+                        <th>Locations</th>
+                        <th> Dates!!!</th>
+                    </thead>
+                    {{range $index, $value := .Relations}}
+                    <tr>
+                        <td>{{$index}}</td>
+
+                        <td>{{range $value}}
+                            <span>{{.}}</span>
+
+
+                            {{end}}
+                        </td>
+
+                    </tr>
+                    {{end}}
+                </table>
+            </div>
+        </div>
+        <div class="footer">
+            <h2>Authors</h2>
+            <p>Sha Dow</p>
+            <p>Haywhy Posh</p>
+            <h2>Signed: Loba Loba Squad (LLS)</h2>
+        </div>
+    </div>
+</body>
+
+</html>

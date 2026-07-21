@@ -1,0 +1,891 @@
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+
+    margin: 0;
+    background: url("imgb.png");
+    background-attachment: fixed;
+    background-size: cover;
+    background-position: center;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.main {
+    display: flex;
+    /* flex: 1; */
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 1.3rem;
+    width: 100%;
+    /* height: 100vh; */
+
+}
+
+.header {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 3rem;
+    background-color: rgba(255, 255, 255, 0.057);
+    backdrop-filter: blur(20px);
+
+    border-right: 2px solid rgba(237, 240, 243, 0.3);
+    border-left: 1px solid rgba(225, 229, 233, 0.3);
+    border-top: 2px solid rgba(236, 232, 232, 0.2);
+    border-bottom: 1px solid rgba(218, 224, 226, 0.3);
+    border-radius: 20px;
+
+    font-size: 1.1rem;
+    color: white;
+
+
+}
+
+
+ul {
+    display: block;
+}
+
+li {
+    display: inline-block;
+}
+
+a {
+    font-size: 20px;
+    font-family: monospace;
+    text-decoration: none;
+    padding: 15px;
+}
+
+
+.container {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    row-gap: 10%;
+}
+
+.card {
+    width: 25rem;
+    /* height: 25rem; */
+    font-size: 1.1em;
+    padding: 1.5rem 0;
+
+    background-color: rgba(255, 255, 255, 0.057);
+    backdrop-filter: blur(20px);
+
+    border-right: 3px solid rgba(237, 240, 243, 0.6);
+    border-left: 4px solid rgba(225, 229, 233, 0.6);
+    border-top: 2px solid rgba(236, 232, 232, 0.3);
+    border-bottom: 4px solid rgba(218, 224, 226, 0.5);
+    border-radius: 40px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    text-align: center;
+    margin: 10px;
+
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.1),
+        inset 0 0 10px rgb(255, 255, 255, 0.5);
+}
+
+img {
+    border-radius: 15px;
+    /* width: 75%;
+    height: 50%; */
+}
+
+.more-button {
+    transition: transform 0.1s ease;
+    padding: 0.6em 3.2em;
+    font-size: 1.5em;
+    font-weight: 900;
+    background-color: rgba(255, 255, 255, 0.027);
+    backdrop-filter: blur(8px);
+
+    border-right: 1px solid rgba(17, 17, 17, 0.2);
+    border-left: 1px solid rgba(41, 37, 37, 0.3);
+    border-top: 1px solid rgba(48, 44, 44, 0.5);
+    border-bottom: 1px solid rgba(99, 88, 88, 0.4);
+    border-radius: 40px;
+
+    box-shadow: 0 0 15px rgba(59, 55, 55, 0.1),
+        inset 0 0 8px rgb(255, 255, 255, 0.3);
+
+    color: rgb(214, 214, 216);
+    /* text-shadow: 0px 0px 3px #526d82,
+        0px 0px 3px #526d82; */
+
+
+}
+
+.more-button:hover {
+    transform: scale(0.9);
+}
+
+.card h2 {
+    color: white;
+    font-family: sans-serif;
+    margin-top: 5px;
+
+}
+
+.card h3 {
+    margin-top: 0;
+}
+
+
+.pagination {
+    width: 15rem;
+    /* border: 2px solid red; */
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+}
+
+
+.pagination a {
+    padding: 0.4em 0.8em;
+    font-size: 1.3rem;
+    /* font-weight: 900; */
+    background-color: rgba(255, 255, 255, 0.027);
+    backdrop-filter: blur(8px);
+
+    border-right: 1px solid rgba(17, 17, 17, 0.2);
+    border-left: 1px solid rgba(41, 37, 37, 0.3);
+    border-top: 1px solid rgba(48, 44, 44, 0.5);
+    border-bottom: 1px solid rgba(99, 88, 88, 0.4);
+    border-radius: 10px;
+
+    box-shadow: 0 0 15px rgba(59, 55, 55, 0.1),
+        inset 0 0 8px rgb(255, 255, 255, 0.3);
+
+    color: rgb(214, 214, 216);
+}
+
+
+.footer {
+    width: 100%;
+    height: 12rem;
+    background-color: rgba(241, 237, 237, 0.2);
+    backdrop-filter: blur(20px);
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    flex-direction: column;
+    padding-bottom: 1.7rem;
+    margin-top: 15px;
+}
+
+.footer h2 {
+    /* margin: 0; */
+    color: white;
+}
+
+.footer p {
+    font-size: 1.5rem;
+    /* margin-top: -1.2rem; */
+    margin: 0;
+}
+
+
+.searchAndFilterBox {
+    width: 40%;
+    min-width: 25rem;
+    height: 10rem;
+    font-size: 1.1em;
+
+    /* padding: 1.5rem 0; */
+
+    background-color: rgba(255, 255, 255, 0.057);
+    backdrop-filter: blur(20px);
+
+    border: 2px solid rgba(237, 240, 243, 0.6);
+
+    border-radius: 20px;
+
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+    flex-direction: column;
+    text-align: center;
+    margin: 10px;
+
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.1),
+        inset 0 0 5px rgb(255, 255, 255, 0.3);
+}
+
+.fitterAndMap {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    width: 80%;
+}
+
+
+.mapButton {
+    padding: 0.4em 1.8em;
+    font-size: 1.2em;
+    font-weight: 900;
+    transition: transform 0.1s ease;
+
+    color: white;
+
+    background-color: rgba(255, 255, 255, 0.017);
+    backdrop-filter: blur(20px);
+
+    border: 1px solid rgba(237, 240, 243, 0.6);
+
+    border-radius: 60px;
+    box-shadow: 0 0 15px rgba(59, 55, 55, 0.1),
+        inset 0 0 8px rgb(255, 255, 255, 0.3);
+    margin: 0;
+}
+
+.mapButton:hover {
+    transform: scale(0.9);
+}
+
+
+.filterButton {
+    padding: 0.4em 1.8em;
+    font-size: 1.2em;
+    font-weight: 900;
+    transition: transform 0.1s ease;
+
+    color: white;
+
+    background-color: rgba(255, 255, 255, 0.17);
+    backdrop-filter: blur(20px);
+
+    border: 1px solid rgba(237, 240, 243, 0.6);
+
+    border-radius: 60px;
+    box-shadow: 0 0 15px rgba(59, 55, 55, 0.1),
+        inset 0 0 8px rgb(255, 255, 255, 0.3);
+    margin: 0;
+}
+
+.filterButton:hover {
+    transform: scale(0.9);
+}
+
+.searchContainer {
+    width: 86%;
+    /* min-width: 25rem; */
+    height: 34%;
+    font-size: 1.1em;
+    /* padding: 20%; */
+    color: white;
+
+    background-color: rgba(255, 255, 255, 0.057);
+    backdrop-filter: blur(20px);
+
+    border: 2px solid rgba(237, 240, 243, 0.6);
+
+    border-radius: 50px;
+    margin: 0;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+
+
+    /* box-shadow: 0 0 10px rgba(255, 255, 255, 0.1),
+        inset 0 0 5px rgb(255, 255, 255, 0.3); */
+}
+
+.searchContainer button {
+    padding: 0.4em 1em;
+    font-size: 0.9em;
+    font-weight: 900;
+
+    /* width: 30%; */
+    transition: transform 0.1s ease;
+
+    color: white;
+
+    background-color: rgba(255, 255, 255, 0.17);
+    backdrop-filter: blur(20px);
+    border: none;
+    /* border-left: 1px solid rgba(237, 240, 243, 0.6); */
+
+    border-radius: 30px;
+    /* box-shadow: 0 0 15px rgba(59, 55, 55, 0.1),
+        inset 0 0 8px rgb(255, 255, 255, 0.3);
+    margin: 0; */
+}
+
+#search {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    outline: none;
+    border-radius: 12px;
+    font-size: 16px;
+    background: none;
+    color: white;
+}
+
+#search::placeholder {
+    color: white;
+    opacity: 0.5;
+}
+
+.line {
+    width: 100%;
+    height: 2rem;
+
+
+    font-size: 1.1em;
+    padding: 1.5rem 0;
+
+    background-color: rgba(255, 255, 255, 0.17);
+    backdrop-filter: blur(20px);
+
+    border: 1px solid rgba(237, 240, 243, 0.3);
+
+    /* border-radius: 20px; */
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    text-align: center;
+    margin-bottom: -7px;
+
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.1),
+        inset 0 0 5px rgb(255, 255, 255, 0.3);
+}
+
+
+/* styling saerch modal starts here */
+
+.search-modal {
+    position: absolute;
+    top: 150px;
+    width: 43%;
+    min-width: 27rem;
+    height: auto;
+    min-height: 10rem;
+    max-height: 80vh;
+    font-size: 1.1em;
+
+    padding: 0.6rem 0;
+
+    background-color: rgba(255, 255, 255, 0.057);
+    backdrop-filter: blur(20px);
+
+    border: 2px solid rgba(237, 240, 243, 0.4);
+
+    border-radius: 30px;
+    display: none;
+    /* display: flex; */
+    justify-content: space-between;
+    align-items: center;
+    flex-direction: column;
+    text-align: center;
+    gap: 12px;
+    /* margin: 10px; */
+
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.1),
+        inset 0 0 5px rgb(255, 255, 255, 0.3);
+    z-index: 2;
+
+
+}
+
+.searching {
+    width: 95%;
+    /* min-width: 25rem; */
+    height: 34%;
+    font-size: 1.1em;
+    /* padding: 20%; */
+    color: white;
+
+    background-color: rgba(255, 255, 255, 0.057);
+    backdrop-filter: blur(20px);
+
+    border: 2px solid rgba(237, 240, 243, 0.6);
+
+    border-radius: 50px;
+    margin: 0;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+
+
+    /* box-shadow: 0 0 10px rgba(255, 255, 255, 0.1),
+        inset 0 0 5px rgb(255, 255, 255, 0.3); */
+}
+
+.searching button {
+    padding: 0.4em 1em;
+    font-size: 0.9em;
+    font-weight: 900;
+
+    /* width: 30%; */
+    transition: transform 0.1s ease;
+
+    color: white;
+
+    background-color: rgba(255, 255, 255, 0.17);
+    backdrop-filter: blur(20px);
+    border: none;
+    /* border-left: 1px solid rgba(237, 240, 243, 0.6); */
+
+    border-radius: 30px;
+    /* box-shadow: 0 0 15px rgba(59, 55, 55, 0.1),
+        inset 0 0 8px rgb(255, 255, 255, 0.3);
+    margin: 0; */
+}
+
+#cancel-search {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    outline: none;
+    border-radius: 12px;
+    font-size: 16px;
+    background: none;
+    color: white;
+}
+
+.search-results {
+    display: flex;
+    justify-content: center;
+    align-items: start;
+    flex-direction: column;
+    /* color: white; */
+    width: 95%;
+    overflow-y: scroll;
+    scrollbar-width: none;
+}
+
+.search-results a {
+    font-size: 1rem;
+    color: white;
+    white-space: pre;
+    font-weight: 900;
+}
+
+#prevent {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* background-color: rgb(0, 0, 0, 0.5); */
+    z-index: 1;
+    background-color: #1c2327;
+    opacity: 0.8;
+    display: none;
+}
+
+/* styling saerch modal ends here */
+
+
+/* styling the filter modal starts here  */
+.filter-modal {
+    position: absolute;
+    top: 85px;
+    width: 43%;
+    min-width: 27rem;
+    height: auto;
+    min-height: 10rem;
+    /* max-height: 80vh; */
+    font-size: 1.1em;
+
+    padding: 0.6rem 0 1rem;
+
+    background-color: rgba(255, 255, 255, 0.057);
+    backdrop-filter: blur(20px);
+
+    border: 2px solid rgba(237, 240, 243, 0.4);
+
+    border-radius: 30px;
+    display: none;
+    /* display: flex; */
+    justify-content: space-between;
+    align-items: center;
+    flex-direction: column;
+    text-align: center;
+    gap: 12px;
+    /* margin: 10px; */
+
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.1),
+        inset 0 0 5px rgb(255, 255, 255, 0.3);
+    z-index: 2;
+}
+
+.filter-modal form {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-direction: column;
+    text-align: center;
+    color: white;
+}
+
+.filter-modal .upper,
+.head {
+    border-bottom: 0.1px solid rgba(199, 194, 194, 0.27);
+    width: 90%;
+
+}
+
+.upper .heading,
+.headers {
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+
+}
+
+.upper .mainDiv {
+    display: none;
+    padding-bottom: 1em;
+    justify-content: space-between;
+    /* align-items: center; */
+    flex-direction: column;
+}
+
+.filterButtons {
+    width: 90%;
+    height: 5rem;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    align-items: end;
+
+}
+
+.filterButtons button {
+    padding: 0.4em 1.2em;
+    height: 60%;
+    font-size: 1em;
+    font-weight: 900;
+    transition: transform 0.1s ease;
+
+    color: white;
+
+    border-radius: 60px;
+    box-shadow: 0 0 15px rgba(59, 55, 55, 0.1),
+        inset 0 0 8px rgb(255, 255, 255, 0.3);
+    margin: 0;
+}
+
+.filterButtons button:hover {
+    transform: scale(0.9);
+}
+
+.clearFilter {
+    border: 1px solid rgba(237, 240, 243, 0.8);
+    background-color: rgba(255, 255, 255, 0.017);
+    backdrop-filter: blur(20px);
+}
+
+.submit {
+    border: 1px solid rgba(237, 240, 243, 0.6);
+    background-color: rgba(255, 255, 255, 0.19);
+    backdrop-filter: blur(20px);
+}
+
+.filter-modal fieldset {
+    border: 0.1px solid rgba(199, 194, 194);
+    border-style: dotted;
+    box-shadow: 0 0 8px rgba(59, 55, 55, 0.1),
+        0 0 3px rgb(255, 255, 255, 0.1);
+    margin: 0;
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    align-items: end;
+}
+
+legend {
+    text-align: left;
+    color: #cfd5db;
+    font-weight: 200;
+}
+
+.checkBoxDiv {
+    width: 100%;
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: 8px;
+}
+
+.checkBoxDiv input {
+    accent-color: black;
+    transform: scale(1.3);
+    margin-left: 1.1rem;
+    /* opacity: 0.8; */
+}
+
+.checkBoxDiv label {
+    margin-left: 0.2rem;
+    transform: scale(1.1);
+}
+
+fieldset .range {
+    width: 22rem;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    align-items: end;
+    position: relative;
+    /* border: 1px solid red; */
+}
+
+.range>div {
+    width: 40%;
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+}
+
+.range input[type="number"] {
+    width: 100%;
+    height: 2.6rem;
+    padding: 1rem 1.3rem;
+    outline: none;
+    font-size: 1.2rem;
+    color: white;
+    background: none;
+    /* background-color: rgba(255, 255, 255, 0.017); */
+    backdrop-filter: blur(20px);
+
+    border: 1px solid rgba(237, 240, 243, 0.7);
+    /* box-shadow: 0 0 15px rgba(59, 55, 55, 0.1),
+        inset 0 0 5px rgb(255, 255, 255, 0.3); */
+    border-radius: 50px;
+    margin: 0;
+
+}
+
+.range label {
+    margin-left: 1rem;
+    margin-bottom: 0.3rem;
+
+}
+
+.exactDiv {
+    width: 16rem;
+    display: flex;
+    /* align-items: start; */
+}
+
+.filterSearch {
+    width: 70%;
+    height: 3rem;
+    outline: none;
+    padding: 1rem 1.5rem;
+    font-size: 1.2rem;
+    background: none;
+    /* background-color: rgba(255, 255, 255, 0.017); */
+    backdrop-filter: blur(20px);
+
+    border: 1px solid rgba(237, 240, 243, 0.7);
+    /* box-shadow: 0 0 15px rgba(59, 55, 55, 0.1),
+            inset 0 0 5px rgb(255, 255, 255, 0.3); */
+    border-radius: 50px;
+    margin: 0;
+    color: white;
+}
+
+.rangeSlide {
+    width: 14rem;
+    background-color: rgba(255, 255, 255, 0.057);
+    backdrop-filter: blur(20px);
+    accent-color: white;
+    appearance: none;
+    height: 1.1rem;
+    border-radius: 20px;
+    outline: none;
+
+}
+
+
+/* styling the filter modal ends here  */
+
+
+
+/* styling the map modal starts here  */
+
+.map-modal {
+    position: absolute;
+    top: 85px;
+    width: 43%;
+    min-width: 27rem;
+    height: auto;
+    min-height: 10rem;
+    /* max-height: 80vh; */
+    font-size: 1.1em;
+    color: white;
+    padding: 0.6rem 0 1rem;
+
+    background-color: rgba(255, 255, 255, 0.057);
+    backdrop-filter: blur(20px);
+
+    border: 2px solid rgba(237, 240, 243, 0.4);
+
+    border-radius: 20px;
+    display: none;
+    /* display: flex; */
+    justify-content: space-between;
+    align-items: center;
+    flex-direction: column;
+    text-align: center;
+    gap: 12px;
+    /* margin: 10px; */
+
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.1),
+        inset 0 0 5px rgb(255, 255, 255, 0.3);
+    z-index: 2;
+}
+
+.map-modal fieldset {
+    width: 75%;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+
+    align-items: center;
+    border: 0.1px solid rgba(199, 194, 194);
+    border-style: dotted;
+    margin-bottom: 1rem;
+}
+
+.map-modal legend {
+    text-align: center;
+    color: white;
+}
+
+.map-modal input {
+    width: 85%;
+    height: 3rem;
+    padding: 1rem 1.3rem;
+    outline: none;
+    font-size: 1.2rem;
+    color: white;
+    background: none;
+    /* background-color: rgba(255, 255, 255, 0.017); */
+    backdrop-filter: blur(20px);
+
+    border: 1px solid rgba(237, 240, 243, 0.7);
+    /* box-shadow: 0 0 15px rgba(59, 55, 55, 0.1),
+            inset 0 0 5px rgb(255, 255, 255, 0.3); */
+    border-radius: 50px;
+    margin: 0;
+
+}
+
+.mapBtns {
+    width: 80%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+}
+
+.mapBtns button {
+    padding: 0.6em 1.5em;
+    font-size: 0.9em;
+    font-weight: 900;
+
+    /* width: 30%; */
+    transition: transform 0.1s ease;
+
+    color: white;
+
+    border: 1px solid rgba(237, 240, 243, 0.8);
+    background-color: rgba(255, 255, 255, 0.017);
+    backdrop-filter: blur(20px);
+    /* border: none; */
+    /* border-left: 1px solid rgba(237, 240, 243, 0.6); */
+
+    border-radius: 30px;
+    box-shadow: 0 0 15px rgba(59, 55, 55, 0.1),
+        inset 0 0 8px rgb(255, 255, 255, 0.3);
+    /* margin: 0; */
+}
+
+button:hover {
+    transform: scale(0.9);
+}
+
+.mapBtns .mapBtn {
+    border: 1px solid rgba(237, 240, 243, 0.6);
+    background-color: rgba(255, 255, 255, 0.19);
+    backdrop-filter: blur(20px);
+}
+
+
+#map {
+    height: 60vh;
+    /* height: 50rem; */
+    width: 98%;
+    background-color: rgba(255, 255, 255, 0.19);
+    border-radius: 20px;
+    display: none;
+}
+
+/* styling the map modal starts here  */
+
+@media (max-width: 460px) {
+
+    html {
+        font-size: 11px;
+    }
+
+
+    .card {
+        width: 85vw;
+
+
+        border-right: 2px solid rgba(237, 240, 243, 0.4);
+        border-left: 2px solid rgba(225, 229, 233, 0.4);
+        border-top: 2px solid rgba(236, 232, 232, 0.3);
+        border-bottom: 2px solid rgba(218, 224, 226, 0.4);
+        border-radius: 40px;
+
+    }
+
+    .filter-modal {
+        top: 60px;
+    }
+
+    .map-modal {
+        top: 60px;
+    }
+
+    .search-modal {
+        top: 118px;
+    }
+}

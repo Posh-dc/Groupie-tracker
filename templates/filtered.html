@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Groupie tracker</title>
+    <link rel="stylesheet" href="/static/home/style.css">
+</head>
+
+<body>
+    <div class="main">
+
+        <div class="header">
+            <!-- <h2>LLS</h1> -->
+            <h2>Groupie tracker</h2>
+        </div>
+        <!-- <div class="searchAndFilterBox">
+            <button class="filterButton">Filter</button>
+            <div class="searchContainer">
+                <input id="search" placeholder="artist/band, members, locations, first album date, creation date"
+                    autocomplete="off" readonly>
+                <button>Search</button>
+            </div>
+        </div> -->
+
+        <div class="line">
+            <h2>Filter Results</h2>
+        </div>
+        <div class="container">
+            {{range .}}
+
+            <div class="card">
+                <img src="{{.Image}}" alt="imgstuff">
+                <h2>{{.Name}}</h2>
+                <h3><b>Date Created: </b>{{.CreationDate}}</h3>
+                <h3><b>First Album: </b> {{.FirstAlbum}}</h3>
+                <a class="more-button" href="/more?id={{.Id}}">See More!</a>
+            </div>
+
+            {{end}}
+        </div>
+        <!-- <div class="pagination">
+            <a id="0" href="/?id=1">1</a>
+            <a id="2" href="/?id=2">2</a>
+            <a id="3" href="/?id=3">3</a>
+            <a id="4" href="/?id=4">4</a>
+        </div> -->
+    </div>
+    <div class="footer">
+        <h2>Authors</h2>
+        <p>Sha Dow</p>
+        <p>Haywhy Posh</p>
+        <h2>Signed: Loba Loba Squad (LLS)</h2>
+    </div>
+    <div id="prevent"></div>
+    <script src="./static/home/index.js?v=400"></script>
+</body>
+
+</html>

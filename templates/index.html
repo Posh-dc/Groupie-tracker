@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Groupie tracker</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="/static/home/style.css?v=1">
+</head>
+
+<body>
+    <div class="main">
+        <!-- Search modal begins here  -->
+        <div class="search-modal">
+            <div class="searching">
+                <input id="cancel-search" autocomplete="off">
+                <button id="Cancel">Cancel</button>
+            </div>
+            <div class="search-results">
+                <!-- <h1>sguufs</h1>
+                <h1>sguufs</h1>
+                <h1>sguufs</h1>
+                <h1>sguufs</h1>
+                <h1>sguufs</h1>
+                <h1>sguufs</h1> -->
+            </div>
+        </div>
+
+        <div class="filter-modal">
+            <!-- filter modal layout starts here  -->
+            <form action="/filtered" method="get">
+                <div class="head">
+                    <!-- Location of Concerts  div starts from here -->
+                    <div class="headers">
+                        <h2>Filter</h2>
+                        <h2 class="cancelFilter">❌</h2>
+                    </div>
+                    <!-- Location of concerts div ends   here -->
+                </div>
+                <div class="member upper">
+                    <!-- Member  div starts from here -->
+                    <div class="heading">
+                        <h3>Member</h3>
+                        <h3 class="emoji">➡</h3>
+                    </div>
+                    <div class="mainDiv">
+                        <fieldset class="firstDiv">
+                            <legend>
+                                <h4>Exact member no.</h4>
+                            </legend>
+                            <div class="checkBoxDiv">
+                                <input type="checkbox" name="exactMem1" id="exactMem1">
+                                <label for="exactMem1">1</label>
+                                <input type="checkbox" name="exactMem2" id="exactMem2">
+                                <label for="exactMem2">2</label>
+                                <input type="checkbox" name="exactMem3" id="exactMem3">
+                                <label for="exactMem3">3</label>
+                                <input type="checkbox" name="exactMem4" id="exactMem4">
+                                <label for="exactMem4">4</label>
+                                <input type="checkbox" name="exactMem5" id="exactMem5">
+                                <label for="exactMem5">5</label>
+                                <input type="checkbox" name="exactMem6" id="exactMem6">
+                                <label for="exactMem6">6</label>
+                                <input type="checkbox" name="exactMem7" id="exactMem7">
+                                <label for="exactMem7">7</label>
+                                <input type="checkbox" name="exactMem8" id="exactMem8">
+                                <label for="exactMem8">8</label>
+                            </div>
+                        </fieldset>
+                        <fieldset class="secondDiv">
+                            <legend>
+                                <h4>Range</h4>
+                            </legend>
+                            <div class="range">
+                                <div>
+                                    <label for="minCreationDate">Minimum</label>
+                                    <input class="min range" type="number" name="minMem" id="minMem" min="0" max="8">
+                                </div>
+                                <h4>to</h4>
+                                <div>
+                                    <label for="maxCreationDate">Maximum</label>
+                                    <input class="max range" type="number" name="maxMem" id="maxMem" min="0" max="8">
+                                </div>
+                            </div>
+                        </fieldset>
+                    </div>
+                    <!-- Member  div starts from here -->
+                </div>
+                <div class="CreationDate upper">
+                    <!-- Creation date div starts from here -->
+                    <div class="heading">
+                        <h3>Creation Date</h3>
+                        <h3 class="emoji">➡</h3>
+                    </div>
+                    <div class="mainDiv">
+                        <fieldset class="firstDiv">
+                            <legend>
+                                <h4>Exact date</h4>
+                            </legend>
+                            <div class="exactDiv">
+                                <input class="rangeSlide exactInput" type="range" value="1957" name="exactCreationDate"
+                                    id="exactCreationDate" min="1957" max="2026">
+                                <span id="rangeValue">0</span>
+                            </div>
+                        </fieldset>
+                        <fieldset class="secondDiv">
+                            <legend>
+                                <h4>Range</h4>
+                            </legend>
+                            <div class="range">
+                                <div>
+                                    <label for="minCreationDate">Minimum</label>
+                                    <input class="min" type="number" name="minCreationDate" id="minCreationDate"
+                                        min="1958" max="2026" value="">
+                                </div>
+                                <h4>to</h4>
+                                <div>
+                                    <label for="maxCreationDate">Maximum</label>
+                                    <input class="max" type="number" name="maxCreationDate" id="maxCreationDate"
+                                        min="1958" max="2026">
+                                </div>
+                            </div>
+                        </fieldset>
+                    </div>
+                    <!-- Creation date div ends   here -->
+                </div>
+
+                <div class="firstAlbumDate upper">
+                    <!-- First Album date div starts from here -->
+                    <div class="heading">
+                        <h3>First Album Date</h3>
+                        <h3 class="emoji">➡</h3>
+                    </div>
+                    <div class="mainDiv">
+                        <fieldset class="firstDiv">
+                            <legend>
+                                <h4>Exact</h4>
+                            </legend>
+                            <div class="exactDiv">
+                                <input class="filterSearch exactInput" type="number" name="exactFirstAlbumDate"
+                                    id="exactFirstAlbumDate" min="1958" max="2026">
+                            </div>
+                        </fieldset>
+                        <fieldset class="secondDiv">
+                            <legend>
+                                <h4>Range</h4>
+                            </legend>
+                            <div class="range">
+                                <div>
+                                    <label for="minFirstAlbumDate">Minimum</label>
+                                    <input class="min" type="number" name="minFirstAlbumDate" id="minFirstAlbumDate"
+                                        min="1958" max="2026">
+                                </div>
+                                <h4>to</h4>
+                                <div>
+                                    <label for="maxFirstAlbumDate">Maximum</label>
+                                    <input class="max" type="number" name="maxFirstAlbumDate" id="maxFirstAlbumDate"
+                                        min="1958" max="2026">
+                                </div>
+                            </div>
+                        </fieldset>
+                    </div>
+                    <!-- First Album Date  date div ends   here -->
+                </div>
+
+
+                <div class="concertsLocation upper">
+                    <!-- Location of Concerts  div starts from here -->
+                    <div class="heading">
+                        <h3>Location of Concerts</h3>
+                        <h3 class="emoji">➡</h3>
+                    </div>
+                    <div class="mainDiv">
+                        <input class="filterSearch" type="text" name="concertsLocation" id="concertsLocation"
+                            placeholder="Enter Concerts Location">
+                    </div>
+                    <!-- Location of concerts div ends   here -->
+                </div>
+                <div class="filterButtons">
+                    <button class="clearFilter" type="reset">Clear filter</button>
+                    <button class="submit">See Results</button>
+                </div>
+            </form>
+        </div>
+        <!-- map  modal div start here -->
+        <div class="map-modal">
+            <fieldset>
+                <legend>
+                    <h4>Get map for Artist concert location</h4>
+                </legend>
+                <input id="mapQuery" type="text" placeholder="input any artist name" required>
+                <div class="mapBtns">
+                    <button class="close-map">Close</button>
+                    <button class="mapBtn">Submit</button>
+                </div>
+
+            </fieldset>
+
+            <div id="map"></div>
+        </div>
+        <!-- map  modal div ends here -->
+        <div class="header">
+            <!-- <h2>LLS</h1> -->
+            <h2>Groupie tracker</h2>
+        </div>
+        <div class="searchAndFilterBox">
+            <div class="fitterAndMap">
+                <button class="filterButton">Filter</button>
+                <button class="mapButton">Map</button>
+            </div>
+
+            <div class="searchContainer">
+                <input id="search" placeholder="artist/band, members, locations, first album date, creation date"
+                    autocomplete="off" readonly>
+                <button>Search</button>
+            </div>
+        </div>
+
+        <div class="line">
+            <h2>Bands/Artists</h2>
+        </div>
+        <div class="container">
+            {{range .}}
+
+            <div class="card">
+                <img loading="lazy" src="{{.Image}}" alt="imgstuff">
+                <h2>{{.Name}}</h2>
+                <h3><b>Date Created: </b>{{.CreationDate}}</h3>
+                <h3><b>First Album: </b> {{.FirstAlbum}}</h3>
+                <a class="more-button" href="/more?id={{.Id}}">See More!</a>
+            </div>
+
+            {{end}}
+        </div>
+        <div class="pagination">
+            <a id="0" href="/?id=1">1</a>
+            <a id="2" href="/?id=2">2</a>
+            <a id="3" href="/?id=3">3</a>
+            <a id="4" href="/?id=4">4</a>
+        </div>
+    </div>
+    <div class="footer">
+        <h2>Authors</h2>
+        <p>Sha Dow</p>
+        <p>Haywhy Posh</p>
+        <h2>Signed: Loba Loba Squad (LLS)</h2>
+    </div>
+
+    <div id="prevent"></div>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script src="./static/home/index.js?v=4"></script>
+</body>
+
+</html>

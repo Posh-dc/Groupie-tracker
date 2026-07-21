@@ -1,0 +1,217 @@
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+
+    margin: 0;
+    background: url("imgb.png");
+    background-attachment: fixed;
+    background-size: cover;
+    background-position: center;
+}
+
+.main {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 1.3rem;
+    width: 100%;
+}
+
+img {
+    box-shadow: 0px 0px 12px 3px rgba(185, 171, 171, 0.8);
+}
+
+.header {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 3rem;
+    background-color: rgba(255, 255, 255, 0.057);
+    backdrop-filter: blur(20px);
+
+    border-right: 2px solid rgba(237, 240, 243, 0.3);
+    border-left: 1px solid rgba(225, 229, 233, 0.3);
+    border-top: 2px solid rgba(236, 232, 232, 0.2);
+    border-bottom: 1px solid rgba(218, 224, 226, 0.3);
+    border-radius: 20px;
+
+    font-size: 1.1rem;
+    color: white;
+
+
+}
+
+
+.contents {
+    width: 80%;
+    /* height: 25rem; */
+    /* font-size: 1.1em; */
+    padding: 1.5rem 0;
+
+    background-color: rgba(255, 255, 255, 0.057);
+    backdrop-filter: blur(20px);
+
+    border-right: 3px solid rgba(237, 240, 243, 0.6);
+    border-left: 4px solid rgba(225, 229, 233, 0.6);
+    border-top: 2px solid rgba(236, 232, 232, 0.3);
+    border-bottom: 4px solid rgba(218, 224, 226, 0.5);
+    border-radius: 40px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    text-align: center;
+    margin: 10px;
+
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.1),
+        inset 0 0 10px rgb(255, 255, 255, 0.5);
+}
+
+.contents>h1 {
+    color: white;
+}
+
+.mld {
+    width: 80%;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    align-items: stretch;
+    row-gap: 10%;
+}
+
+.mld div {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    width: 22rem;
+    margin-top: 1rem;
+
+    /* border-radius: 40px; */
+    box-shadow: 0px 0px 6px 0px rgba(15, 3, 3, 0.5);
+    padding-bottom: 1rem;
+
+}
+
+.mld li {
+    /* width: 100%; */
+    font-size: 1.2rem;
+    font-weight: 900;
+    list-style-type: none;
+    color: white;
+    margin-top: 0.7rem;
+}
+
+ul {
+    padding: 0;
+    margin: 0;
+    width: 100%;
+}
+
+.rel {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    width: 78%;
+    margin-top: 2.5rem;
+    box-shadow: 0px 0px 6px 0px rgba(15, 3, 3, 0.5);
+    /* padding-bottom: 1rem; */
+}
+
+.rel table {
+    width: 100%;
+    border-collapse: collapse;
+
+}
+
+.rel thead {
+    background-color: rgba(255, 255, 255, 0.057);
+    backdrop-filter: blur(20px);
+    color: black;
+}
+
+.rel th {
+    padding: 1rem;
+    text-align: center;
+    font-size: 1.3rem;
+    letter-spacing: 0.5px;
+}
+
+td {
+    font-size: 1rem;
+    font-weight: 800;
+
+    color: white;
+    border: 0.8px solid rgba(54, 57, 59, 0.2);
+    box-shadow: 0px 0px 3px 0px rgba(15, 3, 3, 0.4);
+
+
+    padding: 1rem;
+    /* border-bottom: 1px solid #e5e7eb; */
+    vertical-align: center;
+    line-height: 1.5;
+
+
+}
+
+td span {
+    display: flex;
+    flex-direction: column;
+    /* flex-wrap: wrap; */
+    justify-content: space-around;
+    align-items: center;
+    /* row-gap: 10%; */
+    padding: 0;
+    margin: 0;
+}
+
+.footer {
+    width: 100%;
+    height: 12rem;
+    background-color: rgba(241, 237, 237, 0.2);
+    backdrop-filter: blur(20px);
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    flex-direction: column;
+    padding-bottom: 1.5rem;
+}
+
+.footer h2 {
+    /* margin: 0; */
+    color: white;
+}
+
+.footer p {
+    font-size: 1.5rem;
+    /* margin-top: -1.2rem; */
+    margin: 0;
+}
+
+
+@media (max-width: 460px) {
+
+    html {
+        font-size: 11px;
+    }
+
+    .contents {
+        border-right: 2px solid rgba(237, 240, 243, 0.4);
+        border-left: 2px solid rgba(225, 229, 233, 0.4);
+        border-top: 2px solid rgba(236, 232, 232, 0.3);
+        border-bottom: 2px solid rgba(218, 224, 226, 0.4);
+        border-radius: 40px;
+    }
+
+
+}
