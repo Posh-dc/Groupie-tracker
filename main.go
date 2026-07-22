@@ -290,10 +290,11 @@ func searchArtist(query string) [][]Result {
 		close(ch)
 	}()
 
-	var i int = 0
+	// var i int = 0
+	
 	for val := range ch {
 		results = append(results, val)
-		i++
+		// i++
 	}
 	return results
 
@@ -453,6 +454,8 @@ type mapResult struct {
 
 var apiError map[string]string
 
+var mapReqClient = &http.Client{}
+
 func mapReq(str string) mapResult {
 	url := "https://google-map-places-new-v2.p.rapidapi.com/v1/places:searchText"
 
@@ -478,14 +481,16 @@ func mapReq(str string) mapResult {
 	req.Header.Add("Content-Type", "application/json")
 	req.Header.Add("X-Goog-FieldMask", "*")
 
-	res, _ := http.DefaultClient.Do(req)
+	res, _ := mapReqClient.Do(req)
 	var result mapResult
 
+	
 	if res.StatusCode != 200 {
 		json.NewDecoder(res.Body).Decode(&apiError)
 		return result
 	}
 
+	
 	defer res.Body.Close()
 	json.NewDecoder(res.Body).Decode(&result)
 	return result
@@ -524,7 +529,7 @@ func mapHandler(w http.ResponseWriter, r *http.Request) {
 			close(MapChan)
 
 		}()
-		fmt.Println(MapChan)
+		
 		for mapS := range MapChan {
 			AllMap = append(AllMap, mapS)
 		}
@@ -535,7 +540,7 @@ func mapHandler(w http.ResponseWriter, r *http.Request) {
 		fmt.Fprintln(w, apiError["message"])
 		return
 	}
-	// fmt.Println(AllMap)
+
 	json.NewEncoder(w).Encode(AllMap)
 
 }
