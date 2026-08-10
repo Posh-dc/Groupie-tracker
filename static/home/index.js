@@ -117,6 +117,66 @@ for (let i = 0; i < allFilterHeading.length; i++) {
 
 let allMinimum = document.querySelectorAll(".min");
 let allMaximum = document.querySelectorAll(".max");
+let allExactCheck = document.querySelectorAll(".exactCheck")
+
+
+
+// blocking between exact value and range starts here 
+
+for (let i = 0; i < allMinimum.length; i++) {
+
+    allMinimum[i].addEventListener("click", () => {
+
+
+        if (allExactCheck[i].classList.contains("checkBoxDiv")) {
+            let allCheckboxes = document.querySelectorAll(".checkBoxDiv input")
+
+            for (let i = 0; i < allCheckboxes.length; i++) {
+                allCheckboxes[i].checked = false
+            }
+
+        } else if (allExactCheck[i].min === "1957") {
+            allExactCheck[i].value = "1957"
+            document.querySelector("#rangeValue").innerText = "0"
+        } else {
+            allExactCheck[i].value = ""
+        }
+
+    })
+
+    allMaximum[i].addEventListener("click", () => {
+
+
+        if (allExactCheck[i].classList.contains("checkBoxDiv")) {
+            let allCheckboxes = document.querySelectorAll(".checkBoxDiv input")
+
+            for (let i = 0; i < allCheckboxes.length; i++) {
+                allCheckboxes[i].checked = false
+            }
+
+        } else if (allExactCheck[i].min === "1957") {
+            allExactCheck[i].value = "1957"
+            document.querySelector("#rangeValue").innerText = "0"
+        } else {
+            allExactCheck[i].value = ""
+        }
+
+    })
+
+}
+
+for (let i = 0; i < allExactCheck.length; i++) {
+
+    allExactCheck[i].addEventListener("click", () => {
+
+        allMinimum[i].value = ""
+        allMaximum[i].value = ""
+
+    })
+}
+
+// blocking between exact value and range ends here 
+
 
 for (let i = 0; i < allMinimum.length; i++) {
     allMinimum[i].addEventListener("input", () => {
