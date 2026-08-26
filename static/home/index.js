@@ -40,9 +40,16 @@ document.querySelector("#Cancel").addEventListener("click", () => {
 
 let timeout
 
+let Context
+
 searchInput.addEventListener("input", () => {
 
     clearTimeout(timeout)
+
+    if (Context) {
+        Context.abort()
+    }
+    
 
     while (searchSuggestionsDiv.hasChildNodes()) {
         searchSuggestionsDiv.firstChild.remove()
@@ -50,8 +57,13 @@ searchInput.addEventListener("input", () => {
 
     timeout = setTimeout(() => {
 
-        fetch(`/search?lookFor=${searchInput.value}`)
-            .then(res => res.json())
+         Context = new AbortController();
+
+        fetch(`/search?lookFor=${searchInput.value}`, {
+
+            signal: Context.signal
+
+        }).then(res => res.json())
             .then(data => {
 
                 for (let i = 0; i < data.length; i++) {
@@ -65,8 +77,6 @@ searchInput.addEventListener("input", () => {
                         // console.log(i)
                     }
                 }
-
-
                 // console.log(data.members)
             })
 

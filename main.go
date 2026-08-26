@@ -2,6 +2,7 @@ package main
 
 import (
 	"bytes"
+	"context"
 	"encoding/json"
 	"fmt"
 	"html/template"
@@ -189,21 +190,29 @@ type Result struct {
 	FoundResult string
 }
 
-func searchArtist(query string) [][]Result {
+func searchArtist(query string, ctx context.Context) ([][]Result, error) {
 	var wg sync.WaitGroup
+
 	query = strings.TrimSpace(query)
 	query = strings.ToLower(query)
 	var results [][]Result
 	ch := make(chan []Result)
 	if query == "" {
-		return results
+		return results, nil
 	}
 	wg.Add(3)
 	//Artist Goroutine
-	go func() {
+	go func(ctx context.Context) {
 		defer wg.Done()
 		var localResultArtist []Result
+
 		for idx, val := range artists {
+
+			if ctx.Err() != nil {
+				fmt.Println("search ended")
+				return
+			}
+
 			if strings.Contains(strings.ToLower(val.Name), strings.ToLower(query)) {
 				localResultArtist = append(localResultArtist, Result{
 					Id:          strconv.Itoa(idx + 1),
@@ -241,13 +250,19 @@ func searchArtist(query string) [][]Result {
 			ch <- localResultArtist
 		}
 
-	}()
+	}(ctx)
 
 	//Location Goroutine
-	go func() {
+	go func(ctx context.Context) {
 		defer wg.Done()
 		var localResultLocation []Result
 		for idx, loc := range locations.Index {
+
+			if ctx.Err() != nil {
+				fmt.Println("search ended")
+				return
+			}
+
 			for _, loca := range loc.Location {
 				if strings.Contains(strings.ToLower(loca), query) {
 					localResultLocation = append(localResultLocation, Result{
@@ -262,13 +277,19 @@ func searchArtist(query string) [][]Result {
 			ch <- localResultLocation
 		}
 
-	}()
+	}(ctx)
 
 	//Date Goroutine
-	go func() {
+	go func(ctx context.Context) {
 		defer wg.Done()
 		var localResultDate []Result
 		for idx, date := range dates.Index {
+
+			if ctx.Err() != nil {
+				fmt.Println("search ended")
+				return
+			}
+
 			for _, detes := range date.Date {
 				if strings.Contains(strings.ToLower(strings.ReplaceAll(detes, "*", "")), query) {
 					localResultDate = append(localResultDate, Result{
@@ -283,7 +304,7 @@ func searchArtist(query string) [][]Result {
 			ch <- localResultDate
 		}
 
-	}()
+	}(ctx)
 
 	go func() {
 		wg.Wait()
@@ -291,12 +312,17 @@ func searchArtist(query string) [][]Result {
 	}()
 
 	// var i int = 0
-	
+
 	for val := range ch {
 		results = append(results, val)
 		// i++
 	}
-	return results
+
+	if ctx.Err() != nil {
+		return results, fmt.Errorf("search cancelled")
+	}
+	
+	return results, nil
 
 }
 
@@ -390,8 +416,15 @@ func searchAutoSuggest(w http.ResponseWriter, r *http.Request) {
 	if len(r.URL.Query()) < 1 {
 		http.Redirect(w, r, "/", 302)
 	}
+
+	ctx := r.Context()
+
 	userInput := r.URL.Query().Get("lookFor")
-	output := searchArtist(userInput)
+	output, saerchErr := searchArtist(userInput, ctx)
+
+	if saerchErr != nil {
+		return
+	}
 	// matchingData["members"] = userInput
 
 	json.NewEncoder(w).Encode(output)
@@ -484,13 +517,11 @@ func mapReq(str string) mapResult {
 	res, _ := mapReqClient.Do(req)
 	var result mapResult
 
-	
 	if res.StatusCode != 200 {
 		json.NewDecoder(res.Body).Decode(&apiError)
 		return result
 	}
 
-	
 	defer res.Body.Close()
 	json.NewDecoder(res.Body).Decode(&result)
 	return result
@@ -529,7 +560,7 @@ func mapHandler(w http.ResponseWriter, r *http.Request) {
 			close(MapChan)
 
 		}()
-		
+
 		for mapS := range MapChan {
 			AllMap = append(AllMap, mapS)
 		}
